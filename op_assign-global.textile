@@ -1,5 +1,9 @@
 is used to assign a value to a global variable. (-> [[IntermediateLanguage]])
 
+h1. format
+
+<pre><code>["assign-global", <str_variable_name>, <opecodes_next>]</code></pre>
+
 h1. example
 
 program:
