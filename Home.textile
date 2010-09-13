@@ -2,7 +2,8 @@ BiwaScheme is a Scheme interpreter written in JavaScript.
 
 See "http://www.biwascheme.org/":http://www.biwascheme.org/ for general information.
 
-h2. Technical Documents
+h2. Hacking BiwaScheme core
 
+* [[Files]]
 * [[UnitTest]]
 * [[IntermediateLanguage]]
