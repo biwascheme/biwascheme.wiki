@@ -1,1 +1,8 @@
-Welcome to the biwascheme wiki!
+h1. BiwaScheme
+
+See "http://www.biwascheme.org/":http://www.biwascheme.org/ for general information.
+
+h2. Architecture
+
+* VM-based interpreter
+* Kent Dyvbig's "3 implementation models for Scheme"
