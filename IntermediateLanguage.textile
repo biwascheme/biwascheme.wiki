@@ -1,0 +1,24 @@
+BiwaScheme is an IL based Compiler-Interpreter.
+
+Most of the opecodes are inherited from [[3imp.pdf]].
+
+Opecodes:
+* [[op:halt]]
+* [[op:refer-local]]
+* [[op:refer-free]]
+* [[op:refer-global]]
+* [[op:indirect]]
+* [[op:constant]]
+* [[op:close]]
+* [[op:box]]
+* [[op:test]]
+* [[op:assign-global]]
+* [[op:assign-local]]
+* [[op:assign-free]]
+* [[op:conti]]
+* [[op:nuate]]
+* [[op:frame]]
+* [[op:argument]]
+* [[op:shift]]
+* [[op:apply]]
+* [[op:return]]
