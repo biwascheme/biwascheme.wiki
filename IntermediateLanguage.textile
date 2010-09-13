@@ -1,6 +1,6 @@
 BiwaScheme is an IL based Compiler-Interpreter.
 
-Most of the opecodes are inherited from [[3imp.pdf]].
+Most of the opecodes are inherited from [[3imp_pdf]].
 
 Opecodes:
 * [[op:halt]]
