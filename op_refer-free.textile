@@ -31,4 +31,5 @@ compiled:
          [apply]]
       -1]]]]]
       [apply]
-   -1]]]]]]]</code></pre>
+   -1]]]]]]]
+halt]</code></pre>
