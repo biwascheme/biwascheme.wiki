@@ -1,4 +1,6 @@
-BiwaScheme has comprehensive unit test (test/spec.html).
+BiwaScheme has comprehensive unit test.
+
+The test code is in test/unit.js.
 
 h1. JSSpec
 
@@ -6,11 +8,11 @@ BiwaScheme is currently using "JSSpec":http://jania.pe.kr/aw/moin.cgi/JSSpec as 
 
 (In the future, we may need to implement a test framework for the PLT R6RS test suite)
 
-h2. Testing src/*.js
+h2. How to test development source (src/*.js)
 
 Just open test/spec.html in the browser. This tests src/*.js.
 
-h2. Testing release version
+h2. How to test release build (lib/biwascheme.js)
 
 lib/biwascheme.js should be tested before each release. Append "#lib" to the url to test it.
 
