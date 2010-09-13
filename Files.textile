@@ -1,0 +1,15 @@
+BiwaScheme consists of these files.
+
+|_.directory |_.file |_.description |_.depends on |
+| | hello_world.html | sample application | lib/biwascheme.js |
+| | repl.html | REPL | lib/biwascheme.js |
+| demo | *.html | sample programs | lib/biwascheme.js |
+| lib | biwascheme.js | src/*.js packed and compressed | |
+| src | prototype.js | http://prototypejs.org | |
+| | stackbase.js | interpreter main | prototype.js|
+| | r6rs_lib.js | library (R6RS base, R6RS library) | stackbase.js |
+| | webscheme_lib.js | library (which needs browser) | stackbase.js, r6rs_lib.js |
+| | extra_lib.js | library (SRFI, ported from Gauche, etc.) | stackbase.js, r6rs_lib.js |
+| | dumper.js | debug (test/browser.html needs this) | stackbase.js |
+| | io.js | experimental. "io.js":http://kb.mozillazine.org/Dev_:_Extensions_:_Example_Code_:_File_IO_:_jsio | |
+| test | spec.html | see [[UnitTest]] | lib/biwascheme.js or src/*.js |
