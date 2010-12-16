@@ -23,6 +23,27 @@ This define new function that you can call from scheme:
 
 In function you can check for specific types with one of assert series of functions. if function don't return anything it must return **BiwaScheme.undef** otherwise it throw exception which is catch by error function passed as argument to class **BiwaScheme.Interpreter**
 if you want to return a list you can convert Array to list using Array::to_list() method.
+
+## Creating Higher order procedures
+To create new scheme function that call another function passed (in scheme) as argument you must call **invoke_closure** from **BiwaScheme.Interpreter** class
+
+```javascript
+BiwaScheme.define_libfunc("each", 2, 2, function(args) {
+    assert_closure(args[1]);
+    assert_list(args[0]);
+    var array = args[0].to_array();
+    for (var i=array.length; i--;) {
+        interpreter.invoke_closure(args[1], array[i]);
+    }
+    return BiwaScheme.undef;
+ });
+```
+this function create new scheme higher order procedure that iterate over list. You can use it in scheme.
+
+```scheme
+(each display '(1 2 3 4 5 6 7))
+```
+
 ## Scheme Function with scheme code
 You can also create scheme function from JavaScript using scheme code. To do this you must call **BiwaScheme.define_scmfunc** function
 This function have the same argument as  **BiwaScheme.define_libfunc** but instead of passing function as fourth argument you pass string containing scheme lambda expression.
@@ -66,4 +87,5 @@ BiwaScheme.define_syntax('foo', function(expr) {
 ```
 
 this is simple macro that display expression passed as argument.
+
 **You must be aware** that actual expression passed in scheme to the macro is in **cdr** property of argument that define macro in javascript.
