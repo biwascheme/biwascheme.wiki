@@ -3,11 +3,11 @@ to create new scheme function you must use **BiwaScheme.define_libfunc**.
 this function have 4 arguments:
 
  * name of the function 
- * minimum argument (can be set to 0) 
- * maximum number of arguments (can be set to null) 
+ * minimum number of arguments 
+ * maximum number of arguments
  * function with one arguments which is array of arguments passed to newly created function in scheme.
 
-if minimum is set to 0 and maximum is set to null, function will have any number of arguments.
+if minimum is set to 0 and maximum is set to null, function will have **any number of arguments**.
 ```javascript
 BiwaScheme.define_libfunc("add", 2, 2, function(args) {
     assert_number(args[0]);
@@ -23,5 +23,46 @@ This define new function that you can call from scheme:
 
 In function you can check for specific types with one of assert series of functions. if function don't return anything it must return **BiwaScheme.undef** otherwise it throw exception which is catch by error function passed as argument to class **BiwaScheme.Interpreter**
 if you want to return a list you can convert Array to list using Array::to_list() method.
+## Scheme Function with scheme code
+You can also create scheme function from JavaScript using scheme code. To do this you must call **BiwaScheme.define_scmfunc** function
+This function have the same argument as  **BiwaScheme.define_libfunc** but instead of passing function as fourth argument you pass string containing scheme lambda expression.
+
+```javascript
+    BiwaScheme.define_scmfunc('!', 1, 1, 
+            "(lambda (n) \
+                (let iter ((n n) (result 1)) \
+                    (if (= n 0) \
+                        result \
+                        (iter (- n 1) (* result n)))))");
+```
+
+This function define new scheme procedure **!** which calculate factorial with tail recursion.
 
 ## Create Lisp Macros
+You can define lisp macros from Javascript using **BiwaScheme.define_syntax**.
+this function have 2 arguments
+
+* name of the macro
+* function with one argument which is scheme expression passed to the macro
+
+Expression is data structure created from **BiwaScheme.Pair** objects every pair has car and cdr which you can use to traverse expression.
+Function passed as second parameter must return a tree of symbols (i simple case it can be a list) which will be evaluated when user call macro from scheme.
+
+```javascript
+Array.prototype.to_tree = function() {
+    for(var i in this) {
+        if (this[i] instanceof Array) {
+            return this[i].to_tree();
+        }
+    }
+    return this.to_list();
+};
+
+BiwaScheme.define_syntax('foo', function(expr) {
+    return [BiwaScheme.Sym("display"),
+            [BiwaScheme.Sym("quote"), expr.cdr.to_array().to_tree()]
+           ].to_tree();
+});
+```
+
+this is simple macro that display expression passed as argument.
