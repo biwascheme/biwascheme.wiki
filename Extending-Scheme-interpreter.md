@@ -66,3 +66,4 @@ BiwaScheme.define_syntax('foo', function(expr) {
 ```
 
 this is simple macro that display expression passed as argument.
+**You must be aware** that actual expression passed in scheme to the macro is in **cdr** property of argument that define macro in javascript.
