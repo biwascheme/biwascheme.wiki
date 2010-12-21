@@ -83,6 +83,46 @@ And in scheme you can define function **bar** and call **call-bar**
 (call-bar)
 ```
 
+## Interacting with JavaScript from scheme
+if you want to mess around with javascript from schme you can use one of these functions (defined in webscheme_lib.js)
+
+* js-load - load javascript libary
+* js-eval - evaluate javascript code
+* js-ref  - return value of object property
+* js-call - invoke javascript function
+* js-invoke - call javascript method on object
+* js-new - create new javascript object
+* js-obj - create object from even arguments
+* js-closure - create javascript function from scheme function (wrapper)
+* js-null? - test for javascript null
+* js-undefined? - test for javascript undefined
+* json->sexp - convert JSON to S-Expression
+
+create new javascript anonymous function and call it
+```scheme
+(js-call (js-eval "( function() { alert('hello'); } )"))
+```
+
+create new scheme anonymous function wrap it with javascript function and call that function (This is rather pointless)
+```scheme
+(js-call (js-closure (lambda () (display "hello"))))
+```
+
+create new immediate javascript object and convert it to S-Expression (this will produce AList)
+```scheme
+(json->sexp (js-eval "( {foo: 'bar', bar: 'quux'} )"))
+```
+
+Access to javascript property
+```scheme
+(js-ref (js-eval "( {foo: 'bar', bar: 'quux'} )") "foo")
+```
+
+Access to javascript property through AList
+```scheme
+(cdr (assoc "foo" (json->sexp (js-eval "( {foo: 'bar', bar: 'quux'} )"))))
+```
+
 ## Create Lisp Macros
 You can define lisp macros from Javascript using **BiwaScheme.define_syntax**.
 this function have 2 arguments
