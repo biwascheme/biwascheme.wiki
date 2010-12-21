@@ -79,7 +79,7 @@ BiwaScheme.define_libfunc('call-bar', 0, 0, function(args) {
 And in scheme you can define function **bar** and call **call-bar**
 ```scheme
 (define (bar str)
-   (display (concat "you say: " str)))
+   (display (string-concat "you say: " str)))
 (call-bar)
 ```
 
