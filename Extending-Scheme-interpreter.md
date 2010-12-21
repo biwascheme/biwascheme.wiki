@@ -45,6 +45,22 @@ this function create new scheme higher order procedure that iterate over list. Y
 (each display '(1 2 3 4 5 6 7))
 ```
 
+### To create new procedure that return another procedure
+```javascript
+ BiwaScheme.define_libfunc("add2", 1, 1, function(ar){
+     assert_closure(ar[0]);
+     return function(args){
+        return new BiwaScheme.Call(ar[0], [args[0]+2]);
+     };
+ });
+```
+instead of invoke_closure you can also use **BiwaScheme.Call** class.
+```scheme
+(map (add2 (lambda (x) (+ x 1))) '(1 2 3 4 5))
+```
+
+functions defined with **BiwaScheme.define_libfunc** can return JavaScript functions, they are evaluated as normal scheme procedures by interpreter.
+
 ## Scheme Function with scheme code
 You can also create scheme function from JavaScript using scheme code. To do this you must call **BiwaScheme.define_scmfunc** function
 This function have the same argument as  **BiwaScheme.define_libfunc** but instead of passing function as fourth argument you pass string containing scheme lambda expression.
@@ -106,6 +122,12 @@ create new javascript anonymous function and call it
 create new scheme anonymous function wrap it with javascript function and call that function (This is rather pointless)
 ```scheme
 (js-call (js-closure (lambda () (display "hello"))))
+```
+
+in this example you can remove js-call because interpreter when encounter Javascript function in procedure application it call that function so you can:
+
+```scheme
+((js-closure (lambda () (display "hello"))))
 ```
 
 create new immediate javascript object and convert it to S-Expression (this will produce AList)
