@@ -32,6 +32,7 @@ BiwaScheme.define_libfunc("each", 2, 2, function(args) {
     assert_closure(args[1]);
     assert_list(args[0]);
     var array = args[0].to_array();
+    var interpreter = new BiwaScheme.Interpreter();
     for (var i=array.length; i--;) {
         interpreter.invoke_closure(args[1], array[i]);
     }
@@ -58,6 +59,29 @@ This function have the same argument as  **BiwaScheme.define_libfunc** but inste
 ```
 
 This function define new scheme procedure **!** which calculate factorial with tail recursion.
+
+## Call scheme function from javascript
+If function is defined using **BiwaScheme.define_libfunc** it's placed in **BiwaScheme.CoreEnv** object It's JavaScript function passed as fourth argument to **BiwaScheme.define_libfunc**
+
+```javascript
+BiwaScheme.define_libfunc('foo', 0, 0, function(args) {
+   BiwaScheme.CoreEnv['display'](['call foo']);
+   return BiwaScheme.undef;
+});
+```
+If you want to call function that is defined in scheme using **define** you must invoke the closure which is placed in **BiwaScheme.TopEnv**. 
+
+```javascript
+BiwaScheme.define_libfunc('call-bar', 0, 0, function(args) {
+   return new BiwaScheme.Interpreter().invoke_closure(BiwaScheme.TopEnv['bar'], ['hello']);
+});
+```
+And in scheme you can define function **bar** and call **call-bar**
+```scheme
+(define (bar str)
+   (display (concat "you say: " str)))
+(call-bar)
+```
 
 ## Create Lisp Macros
 You can define lisp macros from Javascript using **BiwaScheme.define_syntax**.
