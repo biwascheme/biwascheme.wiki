@@ -133,6 +133,8 @@ this function have 2 arguments
 Expression is data structure created from **BiwaScheme.Pair** objects every pair has car and cdr which you can use to traverse expression.
 Function passed as second parameter must return a tree of symbols (i simple case it can be a list) which will be evaluated when user call macro from scheme.
 
+**HINT:** you can convert list to array with **to_array** method, do your modifications and then call **to_list** method on that array.
+
 ```javascript
 Array.prototype.to_tree = function() {
     for(var i in this) {
