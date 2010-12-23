@@ -145,6 +145,16 @@ Access to javascript property through AList
 (cdr (assoc "foo" (json->sexp (js-eval "( {foo: 'bar', bar: 'quux'} )"))))
 ```
 
+Call Scheme function as Javascript Function from Scheme (there is no need for this, but you can do this)
+```scheme
+(define (foo str) 
+   (js-eval (string-concat (list "BiwaScheme.CoreEnv['display']([' " str "'])"))))
+
+(foo "hello")
+```
+
+You can also invoke a closure from **BiwaScheme.TopEnv**.
+
 ## Create Lisp Macros
 You can define lisp macros from Javascript using **BiwaScheme.define_syntax**.
 this function have 2 arguments
