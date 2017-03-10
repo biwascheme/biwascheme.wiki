@@ -8,4 +8,4 @@ This paper introduces three ways to implement Scheme processor:
 * Chapter 5 "The string based model"
 
 You can easily implement your own Scheme processor with this paper.
-Thanks a lot to Mr. Kent Dyvbig
+Thanks a lot to Mr. Kent Dybvig
